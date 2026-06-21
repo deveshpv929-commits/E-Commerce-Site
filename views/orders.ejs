@@ -1,0 +1,58 @@
+<%- include('partials/header') %>
+
+<h1 style="font-size: 32px; font-weight: 700; margin: 40px 0 20px 0;">Your Order History</h1>
+
+<% if (orders.length === 0) { %>
+  <div class="empty-state">
+    <div class="empty-state-icon">📦</div>
+    <h3 class="empty-state-title">No orders yet</h3>
+    <p class="empty-state-text">You haven't placed any orders yet. Start shopping now!</p>
+    <a href="/" class="btn btn-primary">Browse Catalog</a>
+  </div>
+<% } else { %>
+  <div class="orders-list">
+    <% orders.forEach(order => { %>
+      <div class="order-card">
+        <div class="order-header">
+          <div class="order-info-group">
+            <div class="order-info-item">
+              <span class="order-info-label">Order Number</span>
+              <span class="order-info-val">#<%= order.id %></span>
+            </div>
+            <div class="order-info-item">
+              <span class="order-info-label">Date Placed</span>
+              <span class="order-info-val"><%= new Date(order.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) %></span>
+            </div>
+            <div class="order-info-item">
+              <span class="order-info-label">Total Amount</span>
+              <span class="order-info-val" style="color: var(--brand-secondary); font-weight: 600;">$<%= order.total.toFixed(2) %></span>
+            </div>
+          </div>
+          <span class="order-status <%= order.status.toLowerCase() === 'completed' ? 'completed' : 'pending' %>">
+            <%= order.status %>
+          </span>
+        </div>
+        
+        <div class="order-body">
+          <div style="margin-bottom: 16px; font-size: 13px; color: var(--text-secondary);">
+            <strong>Ship to:</strong> <%= order.shippingAddress %> | <strong>Phone:</strong> <%= order.contactPhone %>
+          </div>
+          
+          <div style="border-top: 1px solid var(--border-color); padding-top: 16px;">
+            <% order.items.forEach(item => { %>
+              <div class="order-item-row">
+                <div class="order-item-info">
+                  <span class="order-item-name"><%= item.product.name %></span>
+                  <span class="order-item-qty">x<%= item.quantity %></span>
+                </div>
+                <span class="order-item-price">$<%= (item.priceAtPurchase * item.quantity).toFixed(2) %></span>
+              </div>
+            <% }) %>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

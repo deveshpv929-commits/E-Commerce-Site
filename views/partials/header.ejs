@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' | ApexStore' : 'ApexStore | Premium E-Commerce' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="app-container navbar">
+      <a href="/" class="logo">
+        Apex<span>Store</span>
+      </a>
+      
+      <nav>
+        <ul class="nav-links">
+          <li><a href="/" class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'catalog' ? 'active' : '' %>">Catalog</a></li>
+          <% if (locals.user) { %>
+            <li><a href="/orders" class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'orders' ? 'active' : '' %>">My Orders</a></li>
+          <% } %>
+        </ul>
+      </nav>
+      
+      <div class="nav-actions">
+        <% if (locals.user) { %>
+          <span style="font-size: 14px; color: var(--text-secondary);">
+            Hello, <strong style="color: var(--text-primary);"><%= user.username %></strong>
+          </span>
+          <a href="/auth/logout" class="btn btn-secondary" style="padding: 8px 14px; font-size: 13px;">Logout</a>
+        <% } else { %>
+          <a href="/auth/login" class="nav-link <%= typeof activePage !== 'undefined' && activePage === 'login' ? 'active' : '' %>">Login</a>
+          <a href="/auth/register" class="btn btn-primary" style="padding: 8px 16px;">Register</a>
+        <% } %>
+        
+        <a href="/cart" class="cart-badge-btn">
+          Cart
+          <span id="cart-badge-count" class="cart-badge"><%= locals.cartCount || 0 %></span>
+        </a>
+      </div>
+    </div>
+  </header>
+  <main class="app-container" style="flex-grow: 1; padding-top: 20px; padding-bottom: 40px;">

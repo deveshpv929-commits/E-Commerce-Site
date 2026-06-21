@@ -1,0 +1,75 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="app-container">
+    <h1>Discover Premium Tech & Gear</h1>
+    <p>Curated high-performance gear designed for developers and creators. Elevate your setup today.</p>
+  </div>
+</section>
+
+<div class="catalog-controls">
+  <ul class="categories-list">
+    <li>
+      <a href="/" class="category-chip <%= !selectedCategory ? 'active' : '' %>">All Products</a>
+    </li>
+    <% categories.forEach(category => { %>
+      <li>
+        <a href="/?category=<%= category.name %>" class="category-chip <%= selectedCategory === category.name ? 'active' : '' %>">
+          <%= category.name %>
+        </a>
+      </li>
+    <% }) %>
+  </ul>
+</div>
+
+<% if (products.length === 0) { %>
+  <div class="empty-state">
+    <div class="empty-state-icon">🔍</div>
+    <h3 class="empty-state-title">No products found</h3>
+    <p class="empty-state-text">We couldn't find any products matching your selection.</p>
+    <a href="/" class="btn btn-primary">Reset Filter</a>
+  </div>
+<% } else { %>
+  <div class="products-grid">
+    <% products.forEach(product => { %>
+      <div class="product-card" data-product-id="<%= product.id %>">
+        <a href="/product/<%= product.id %>" class="product-card-img-wrapper">
+          <img src="<%= product.imageUrl %>" alt="<%= product.name %>" class="product-card-img">
+        </a>
+        <div class="product-card-body">
+          <div class="product-card-category"><%= product.category.name %></div>
+          <a href="/product/<%= product.id %>">
+            <h3 class="product-card-title"><%= product.name %></h3>
+          </a>
+          <p class="product-card-description"><%= product.description %></p>
+          <div class="product-card-footer">
+            <div class="product-card-price">$<%= product.price.toFixed(2) %></div>
+            <% if (product.stock > 0) { %>
+              <button class="btn btn-primary add-to-cart-btn" data-id="<%= product.id %>">Add to Cart</button>
+            <% } else { %>
+              <button class="btn btn-primary" disabled>Out of Stock</button>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+  
+  <% if (totalPages > 1) { %>
+    <div class="pagination">
+      <% if (currentPage > 1) { %>
+        <a href="?page=<%= currentPage - 1 %><%= selectedCategory ? '&category=' + encodeURIComponent(selectedCategory) : '' %>" class="btn btn-secondary">&laquo; Prev</a>
+      <% } %>
+      
+      <span class="btn btn-secondary" style="cursor: default; border-color: transparent;">Page <%= currentPage %> of <%= totalPages %></span>
+      
+      <% if (currentPage < totalPages) { %>
+        <a href="?page=<%= currentPage + 1 %><%= selectedCategory ? '&category=' + encodeURIComponent(selectedCategory) : '' %>" class="btn btn-secondary">Next &raquo;</a>
+      <% } %>
+    </div>
+  <% } %>
+<% } %>
+
+<script src="/js/cart.js"></script>
+
+<%- include('partials/footer') %>

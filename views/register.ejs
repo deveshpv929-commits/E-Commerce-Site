@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+
+<div class="form-container">
+  <h2 class="form-title">Create Account</h2>
+  <p class="form-subtitle">Join ApexStore to start shopping</p>
+  
+  <% if (locals.error) { %>
+    <div class="form-error">
+      <%= error %>
+    </div>
+  <% } %>
+  
+  <form action="/auth/register" method="POST">
+    <div class="form-group">
+      <label for="username" class="form-label">Username</label>
+      <input type="text" id="username" name="username" class="form-control" placeholder="Choose a username" required value="<%= locals.values ? values.username : '' %>">
+    </div>
+    
+    <div class="form-group">
+      <label for="email" class="form-label">Email Address</label>
+      <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" required value="<%= locals.values ? values.email : '' %>">
+    </div>
+    
+    <div class="form-group">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" id="password" name="password" class="form-control" placeholder="Create a password" required>
+    </div>
+    
+    <div class="form-group">
+      <label for="confirmPassword" class="form-label">Confirm Password</label>
+      <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" placeholder="Confirm your password" required>
+    </div>
+    
+    <button type="submit" class="btn btn-primary btn-block" style="margin-top: 10px;">Sign Up</button>
+  </form>
+  
+  <div class="form-footer">
+    Already have an account? <a href="/auth/login">Login here</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

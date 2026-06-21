@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+
+<div class="detail-grid" data-product-id="<%= product.id %>">
+  <div class="detail-img-wrapper">
+    <img src="<%= product.imageUrl %>" alt="<%= product.name %>" class="detail-img">
+  </div>
+  
+  <div class="detail-info">
+    <div class="detail-category"><%= product.category.name %></div>
+    <h1 class="detail-title"><%= product.name %></h1>
+    
+    <% if (product.stock > 0) { %>
+      <div class="stock-tag in-stock">In Stock (<%= product.stock %> available)</div>
+    <% } else { %>
+      <div class="stock-tag out-of-stock">Out of Stock</div>
+    <% } %>
+    
+    <div class="detail-price">$<%= product.price.toFixed(2) %></div>
+    
+    <p class="detail-desc"><%= product.description %></p>
+    
+    <% if (product.stock > 0) { %>
+      <div class="detail-purchase">
+        <div class="quantity-selector">
+          <button type="button" class="qty-btn" id="qty-dec">-</button>
+          <input type="number" id="qty-input" class="qty-input" value="1" min="1" max="<%= product.stock %>" readonly>
+          <button type="button" class="qty-btn" id="qty-inc">+</button>
+        </div>
+        <button class="btn btn-primary add-to-cart-btn" data-id="<%= product.id %>" id="detail-add-btn">Add to Cart</button>
+      </div>
+    <% } else { %>
+      <button class="btn btn-primary" disabled style="width: fit-content;">Out of Stock</button>
+    <% } %>
+    
+    <div style="margin-top: 24px;">
+      <a href="/" class="btn btn-secondary">Back to Catalog</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const qtyInput = document.getElementById('qty-input');
+  const qtyDec = document.getElementById('qty-dec');
+  const qtyInc = document.getElementById('qty-inc');
+  const maxStock = parseInt('<%= product.stock %>');
+  
+  if (qtyDec && qtyInc && qtyInput) {
+    qtyDec.addEventListener('click', () => {
+      let val = parseInt(qtyInput.value);
+      if (val > 1) {
+        qtyInput.value = val - 1;
+      }
+    });
+    
+    qtyInc.addEventListener('click', () => {
+      let val = parseInt(qtyInput.value);
+      if (val < maxStock) {
+        qtyInput.value = val + 1;
+      }
+    });
+  }
+</script>
+<script src="/js/cart.js"></script>
+
+<%- include('partials/footer') %>

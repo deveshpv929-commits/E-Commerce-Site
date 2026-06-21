@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+
+<div class="form-container" style="max-width: 600px; margin: 40px auto; text-align: center;">
+  <div style="font-size: 64px; color: var(--accent-success); margin-bottom: 20px;">✓</div>
+  <h2 class="form-title" style="margin-bottom: 8px;">Order Placed Successfully!</h2>
+  <p class="form-subtitle" style="margin-bottom: 30px;">Thank you for your purchase. Your order #<%= order.id %> has been received.</p>
+  
+  <div style="text-align: left; background-color: var(--bg-app); border: 1px solid var(--border-color); padding: 24px; border-radius: var(--radius-md); margin-bottom: 30px;">
+    <h3 style="font-size: 16px; font-weight: 600; margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">Order Details</h3>
+    
+    <% order.items.forEach(item => { %>
+      <div style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px;">
+        <span><%= item.product.name %> <strong style="color: var(--text-secondary);">x<%= item.quantity %></strong></span>
+        <span style="font-weight: 600;">$<%= (item.priceAtPurchase * item.quantity).toFixed(2) %></span>
+      </div>
+    <% }) %>
+    
+    <div style="display: flex; justify-content: space-between; margin-top: 16px; border-top: 1px solid var(--border-color); padding-top: 12px; font-weight: 700;">
+      <span>Total Paid</span>
+      <span style="color: var(--brand-secondary);">$<%= order.total.toFixed(2) %></span>
+    </div>
+    
+    <div style="margin-top: 20px; font-size: 13px; color: var(--text-secondary);">
+      <p><strong>Shipping Address:</strong> <%= order.shippingAddress %></p>
+      <p style="margin-top: 6px;"><strong>Contact Phone:</strong> <%= order.contactPhone %></p>
+      <p style="margin-top: 6px;"><strong>Status:</strong> <span class="order-status completed" style="padding: 2px 8px; font-size: 11px;"><%= order.status %></span></p>
+    </div>
+  </div>
+  
+  <div style="display: flex; gap: 16px; justify-content: center;">
+    <a href="/" class="btn btn-primary">Continue Shopping</a>
+    <a href="/orders" class="btn btn-secondary">View Order History</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
